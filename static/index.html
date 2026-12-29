@@ -1,117 +1,400 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crumb &amp; Candle | Cake delivery in Mumbai</title><meta name="description" content="Order fresh and eggless cakes for delivery or pickup in Mumbai.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Crumb & Candle","address":"Mumbai"}</script>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--plum:#4b1d52;--pist:#cfe8a9;--butter:#ffd766;--paper:#fbfdf6}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Figtree,sans-serif;background:var(--paper);color:var(--plum)}
-h1,h2,h3,h5,.brand{font-family:'Young Serif',serif;font-weight:400}h2{font-size:2.4rem}h5{font-size:1.2rem;margin:.6rem 0}a{color:inherit}
-nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding:1rem 5vw}nav div{display:flex;flex-wrap:wrap;gap:1rem}
-header,section,footer{padding:3.5rem 5vw}
-header{background:var(--pist);display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center}h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;margin:0}
-.cake{display:flex;flex-direction:column;align-items:center}.cake i{display:block;height:65px;border-radius:14px 14px 0 0;background:var(--plum);border-top:18px solid #fff}.cake i:first-child{width:8px;height:45px;background:var(--butter);border:0}.cake i:nth-child(2){width:35%}.cake i:nth-child(3){width:55%;background:#8c3f73}.cake i:last-child{width:80%}
-.row,#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
-.form-control,.form-select{width:100%;padding:.75rem;font:inherit;border:2px solid var(--plum);border-radius:8px;background:#fff;color:#222}
-.btn{display:inline-block;padding:.65rem 1.3rem;font:700 1rem Figtree,sans-serif;border:2px solid var(--plum);border-radius:8px;background:none;color:inherit;cursor:pointer;text-decoration:none}.btn-k{background:var(--butter);color:var(--plum);border-color:var(--butter)}.btn:disabled{opacity:.5}
-:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
-#cats,.d-flex{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between}#cats{justify-content:flex-start;margin-bottom:1rem}#grid{margin-top:2rem;gap:2rem}
-.pic{aspect-ratio:4/3;background:var(--pist);border-radius:12px;display:grid;place-items:center;font-size:3.5rem;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
-.wide,textarea,form>p{grid-column:1/-1}.my-2{margin:.5rem 0}.me-3{display:inline-block;margin-right:1rem}.float-end{float:right}.btn-close::after{content:"✕"}.btn-close,.btn-link{background:none;border:0;cursor:pointer;color:inherit}.border-bottom{border-bottom:1px solid #ccc;padding:.6rem 0}
-#custom{background:var(--plum);color:#fff}footer{background:var(--pist)}blockquote{font:1.3rem 'Young Serif',serif;margin:0}
-dialog{width:min(480px,94vw);border:0;border-radius:16px;color:var(--plum)}dialog::backdrop{background:#2a0f2ecc}
-@media(max-width:700px){header{grid-template-columns:1fr}}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Crumb &amp; Candle | Cake delivery in Mumbai</title>
+    <meta
+      name="description"
+      content="Order fresh and eggless cakes for delivery or pickup in Mumbai."
+    >
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Bakery",
+        "name": "Crumb & Candle",
+        "address": "Mumbai"
+      }
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Outfit:wght@400;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/style.css">
+  </head>
 
-header.hero{display:block;padding:1rem 0 0}main section{padding:3.5rem 5vw}.tall{display:block}nav{flex-wrap:wrap}.ring i,.cols i{display:block}#custom{background:var(--m);color:var(--c)}.d-flex.px-4{padding:0 5vw}
-:root{--b:#1b50e0;--c:#1f0d02;--m:#f8ead8;--plum:#1f0d02;--pist:#f8ead8;--butter:#1b50e0}html{scroll-behavior:smooth}body{font-family:Outfit,sans-serif;margin:0;background:#fff;color:var(--c);padding:10px}
-h1,h2,h3,.tall{font-family:'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;line-height:.9}h2{font-size:clamp(3rem,8vw,6rem)}
-.blue{background:var(--b) repeating-radial-gradient(ellipse at 20% 30%,transparent 0 38px,#ffffff12 39px 40px);color:#fff}
-nav{position:sticky;top:0;z-index:9;background:var(--b);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:1rem 2rem}nav a,footer a{color:#fff;text-decoration:none}
-.hero{text-align:center;overflow:hidden;padding-top:1rem}.hero p{max-width:15rem;margin:0}.hero svg{width:min(430px,75vw);position:relative;z-index:2;margin-bottom:-6vw;filter:drop-shadow(0 24px 18px #0005);transform:rotate(-7deg)}
-.hero h1{font-size:15.5vw;margin:0;transform:scaleY(1.45);transform-origin:bottom}
-.band{display:flex;border-bottom:1px solid var(--m)}.band .tall{flex:1;font-size:8.4vw;padding:2vw 2rem;margin:0;white-space:nowrap}.band div:not(.tall){width:17%;background:var(--m);display:grid;place-items:center}.band svg{width:70%}.dark .tall{background:var(--c);color:#fff;text-align:right}
-.feature{background:var(--m);display:grid;place-items:center;padding:3rem 1rem;margin:20px 0}.ring{position:relative;width:min(360px,80vw);display:grid;place-items:center}.ring>svg:first-child{animation:spin 18s linear infinite;font-size:17px}.ring a{position:absolute;width:55%}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.ring>svg:first-child{animation:none}}
-.cols{display:grid;grid-template-columns:repeat(4,1fr)}.cols button{border:0;border-inline:1px solid var(--m);background:#fff;color:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:520px;padding:2rem .5rem}.cols button:nth-child(even),.cols button:hover,.cols button:focus-visible{background:var(--m)}.cols span{writing-mode:vertical-rl;font-size:clamp(2.2rem,5.5vw,4.8rem)}.cols svg{width:85%}
-section{padding:3.5rem 0}.pic{aspect-ratio:1;background:var(--m);display:grid;place-items:center;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}.pic svg{width:80%}#grid h5{font:900 1.8rem 'Big Shoulders Display';text-transform:uppercase}
-.btn-k{background:var(--b);border-color:var(--b);color:#fff;border-radius:99px;padding:.6rem 1.6rem}.btn-k:hover{background:var(--c);color:#fff}.form-control,.form-select{border-radius:99px;border-color:var(--c)}textarea.form-control{border-radius:20px}
-footer{padding:3rem 2rem}footer .tall{font-size:5rem}
-@media(max-width:700px){.cols{grid-template-columns:repeat(2,1fr)}.cols button{min-height:380px}.hero svg{margin-bottom:0}}
-[hidden]{display:none!important}nav{align-items:center}.hero img{width:min(380px,70vw);aspect-ratio:1;object-fit:cover;border-radius:50%;position:relative;z-index:2;margin-bottom:-4vw}.band img,.ring img{width:80%;aspect-ratio:1;object-fit:cover;border-radius:50%}.ring a img{width:100%}.cols img{width:100%;aspect-ratio:3/4;object-fit:cover}#track form,#account form{max-width:520px}
-.hero img{width:min(240px,55vw);margin-bottom:0}.hero h1{font-size:min(12vw,9rem)}
-.band .tall{font-size:min(7vw,5rem)}.band img{width:90px;height:90px}
-.ring{width:min(260px,70vw)}.cols button{min-height:0;gap:1rem;justify-content:flex-end}.cols span{font-size:clamp(2rem,4vw,3rem)}.cols img{width:130px;height:130px;aspect-ratio:1;border-radius:50%}
-#grid{grid-template-columns:repeat(auto-fill,minmax(180px,220px));justify-content:center}.pic{aspect-ratio:1;max-width:220px;margin:auto}dialog .pic{max-width:180px}
-.hero img.cookie{width:min(300px,62vw);aspect-ratio:auto;border-radius:0;object-fit:contain;margin-bottom:-2vw;filter:drop-shadow(0 20px 16px #0006)}
-.slider{position:relative;overflow:hidden;margin:12px 0;background:#5a0b14}#track6{display:flex;transition:transform .5s}.slide{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;height:clamp(260px,38vw,440px);color:#fff;text-decoration:none}.slide span{align-self:center;padding:0 6vw;font-size:clamp(2rem,5vw,4.5rem)}.slide img{width:100%;height:100%;min-height:0;object-fit:cover}
-#dots{position:absolute;bottom:10px;width:100%;display:flex;justify-content:center;gap:8px}#dots button{width:13px;height:13px;padding:0;border-radius:50%;border:2px solid #fff;background:none;cursor:pointer}#dots button.on{background:#fff}
-#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem}#gallery figure{margin:0}#gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
-:root{--b:#6b3f22;--c:#3b2314;--m:#efdfc4;--plum:#3b2314;--pist:#efdfc4;--butter:#6b3f22}
-body,.cols button{background:#fbf5ea}.blue,.blue a,nav a{color:#f8ecd6}nav{background:#3b2314}.cols button:nth-child(even),.cols button:hover{background:var(--m)}.slider{background:#4a2a16}.form-control,.form-select{background:#fffaf1}.btn-k{color:#fff8ea}
-.hero img.cookie{width:min(330px,66vw);height:auto;margin:0 auto}
-#toast{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;gap:12px;align-items:flex-start;width:min(360px,calc(100vw - 32px));padding:16px;background:#fffaf1;color:#3b2314;border-radius:16px;border-left:8px solid #6b3f22;box-shadow:0 14px 40px #3b231455;transform:translateY(160%);visibility:hidden;transition:.35s}
-#toast.show{transform:none;visibility:visible}#toast i{font-style:normal;background:#6b3f22;color:#fff;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}#toast.bad{border-color:#a93226}#toast.bad i{background:#a93226}#toast p{margin:4px 0 0}#toast div{flex:1}#toast button{border:0;background:none;color:inherit;cursor:pointer}
-</style></head><body><nav><a href="#home" class="tall" style="font-size:2.2rem">Crumb &amp; Candle</a><a href="#home">Home</a><a href="#about">About</a><a href="#menu">Explore Products</a><a href="#custom">Customize Order</a><a href="#contact">Contact Us</a><input id="q" type="search" aria-label="Search cakes" placeholder="Search cakes" style="border-radius:99px;border:0;padding:.55rem 1rem"><a href="#track">Track Order</a><a href="#cart">Cart</a><a href="#account">Account</a></nav>
+  <body>
+    <nav>
+      <a href="#home" class="tall nav-brand">Crumb &amp; Candle</a>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Explore Products</a>
+      <a href="#custom">Customize Order</a>
+      <a href="#contact">Contact Us</a>
+      <input
+        id="q"
+        type="search"
+        class="nav-search"
+        aria-label="Search cakes"
+        placeholder="Search cakes"
+      >
+      <a href="#track">Track Order</a>
+      <a href="#cart">Cart</a>
+      <a href="#account">Account</a>
+    </nav>
 
-<header class="blue hero"><div class="d-flex justify-content-between px-4 text-start flex-wrap gap-3"><p>From our ovens to your table, baked the day you need it.</p><p>Eggless or classic, delivered in select Mumbai pincodes.</p></div><img class="cookie" src="cookie-hd.png" alt="Chocolate sandwich cookie"><h1>Cake the day</h1></header>
-<div class="slider"><div id="track6"><a class="slide" href="#menu"><span class="tall">Chocolate, baked today</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Black%20Forest%20gateau.jpg?width=900" alt="Chocolate, baked today"></a><a class="slide" href="#menu"><span class="tall">Red velvet for big moments</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Red%20Velvet%20Cake%20Waldorf%20Astoria.jpg?width=900" alt="Red velvet for big moments"></a><a class="slide" href="#menu"><span class="tall">Mango, soft and fruity</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mango%20Sponge%20Cake%20-%20Bread%20Top%20%281159076220%29.jpg?width=900" alt="Mango, soft and fruity"></a><a class="slide" href="#menu"><span class="tall">Cupcakes to share</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cupcakes%2C%20chocolate%20and%20strawberry%20flavour.jpg?width=900" alt="Cupcakes to share"></a><a class="slide" href="#menu"><span class="tall">Little cakes, happy days</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/PrincessCake.jpg?width=900" alt="Little cakes, happy days"></a><a class="slide" href="#custom"><span class="tall">A cake made your way</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cake%20with%20rose.jpg?width=900" alt="A cake made your way"></a></div><div id="dots"><button aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><button aria-label="Slide 4"></button><button aria-label="Slide 5"></button><button aria-label="Slide 6"></button></div></div>
-<div class="feature"><div class="ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path id="r" fill="none" d="M150 20a130 130 0 1 1-.1 0"/><text fill="#1f0d02"><textPath href="#r" textLength="810">order now · order now · order now · order now ·</textPath></text></svg><a href="#menu" aria-label="Order now"><i data-art="Red velvet"></i></a></div></div>
-<div class="cols"><button data-go="Signature Cakes"><span class="tall">Signature</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cream%20and%20fruits%20Christmas%20cake%2C%20Italy.jpg?width=900" alt="Fruit and cream cake"></button><button data-go="Bento Cakes"><span class="tall">Bento</span><i data-art="Mango" class="w-100"></i></button><button data-go="Brownies & Cupcakes"><span class="tall">Brownies</span><i data-art="Walnut" class="w-100"></i></button><button data-go=""><span class="tall">Custom</span><i data-art="Red velvet" class="w-100"></i></button></div><main>
-<section id="menu"><h2>Our menu</h2><div id="cats" class="d-flex flex-wrap gap-2 my-3"></div>
-<div class="row g-2 mb-4"><div class="col-md"></div><div class="col"><select id="fl" class="form-select"></select></div><div class="col"><select id="oc" class="form-select"></select></div><div class="col"><select id="di" class="form-select"></select></div><div class="col"><select id="max" class="form-select"><option value="">Any price</option><option value="500">Up to ₹500</option><option value="1000">Up to ₹1000</option></select></div></div>
-<div id="grid" class="row g-4"></div></section>
-<section id="cart"><h2>Your cart</h2><div id="lines"></div>
-<form id="checkout" class="row g-2 mt-2"><div class="col-md-6"><input name="name" class="form-control" placeholder="Name" required></div><div class="col-md-6"><input name="phone" class="form-control" placeholder="10-digit mobile" required></div>
-<div class="col-md-4"><select name="method" class="form-select"><option value="delivery">Delivery</option><option value="pickup">Store pickup</option></select></div><div class="col-md-4"><input name="date" type="date" class="form-control" required></div><div class="col-md-4"><select name="slot" class="form-select"></select></div>
-<div class="wide"><input name="address" class="form-control" placeholder="Delivery address"></div><div class="col-md-4"><input name="pincode" class="form-control" placeholder="Pincode (400050, 400052, 400053)"></div>
-<p class="small">Cancel or reschedule free up to 24 hours before your slot. Later changes are not refunded. Delivery is free above ₹2000.</p><div><button class="btn btn-k">Place order</button></div></form></section>
-<section id="custom"><h2>Design a custom cake</h2><p>For birthdays, weddings, anniversaries and baby showers. Allow at least 72 hours.</p>
-<div id="gallery"><figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cream%20and%20fruits%20Christmas%20cake%2C%20Italy.jpg?width=900" alt="Fruit and cream"><figcaption>Fruit and cream</figcaption></figure><figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Princess%20cake%20in%20Gothenburg%20%286495006173%29%20%28cropped%29.jpg?width=900" alt="Princess cake"><figcaption>Princess cake</figcaption></figure><figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Red%20Velvet%20Cake.jpg?width=900" alt="Red velvet"><figcaption>Red velvet</figcaption></figure><figure><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/White%20ball%20cake.jpg?width=900" alt="White ball cake"><figcaption>White ball cake</figcaption></figure></div><form id="inq" class="row g-2"><div class="col-md-6"><input name="name" class="form-control" placeholder="Name" required></div><div class="col-md-6"><input name="phone" class="form-control" placeholder="WhatsApp number" required></div><div class="col-md-4"><input name="event_date" type="date" class="form-control" required></div><div class="col-md-4"><input name="guests" class="form-control" placeholder="Guests or weight" required></div><div class="col-md-4"><input name="flavor" class="form-control" placeholder="Flavour" required></div><div class="col-md-4"><select name="method" class="form-select"><option>Delivery</option><option>Pickup</option></select></div><div class="wide"><input name="image" type="file" accept="image/png,image/jpeg" class="form-control"></div><textarea name="theme" class="form-control" placeholder="Describe your theme" required></textarea><div><button class="btn btn-k">Request a quote</button></div></form></section>
-<section><h2>Kind words</h2><div class="row"><blockquote>“Sample review: soft, fresh and on time.”</blockquote><blockquote>“Sample review: the eggless truffle was a hit.”</blockquote></div><p><a href="https://instagram.com/">See us on Instagram</a></p></section><section id="about"><h2>About us</h2><p>Crumb &amp; Candle is a Mumbai bakery making cakes to order, with eggless options. [Add your story here.]</p></section>
-<section id="contact"><h2>Contact us</h2><p>[store address], Mumbai<br><a href="tel:+910000000000">+91 00000 00000</a><br><a href="https://wa.me/910000000000">Chat on WhatsApp</a><br>Open 9 AM to 9 PM</p></section>
-<section id="track"><h2>Track your order</h2><form id="tf" class="row"><input name="id" type="number" class="form-control" placeholder="Order number" required><input name="phone" class="form-control" placeholder="Mobile used on the order" required><button class="btn btn-k">Track order</button></form><div id="status" aria-live="polite"></div></section>
-<section id="account"><h2>Your account</h2><form id="login" class="row"><input name="email" type="email" class="form-control" placeholder="Email" required><input name="password" type="password" minlength="8" class="form-control" placeholder="Password (8 or more characters)" required><button class="btn btn-k" value="login">Log in</button><button class="btn" value="register">Create account</button></form>
-<div id="me" hidden><form id="profile" class="row"><input name="name" class="form-control" placeholder="Name"><input name="phone" class="form-control" placeholder="Mobile"><input name="address" class="form-control" placeholder="Address"><input name="pincode" class="form-control" placeholder="Pincode (400050, 400052, 400053)"><button class="btn btn-k">Save profile</button><button type="button" class="btn" id="out">Log out</button></form><h3>Your orders</h3><div id="history"></div></div></section>
-</main>
-<footer class="blue"><div class="d-flex justify-content-between flex-wrap gap-4"><div><div class="tall">Crumb &amp; Candle</div>Cakes made with care for your happy days.</div><div>Contact<br>[store address], Mumbai<br>+91 00000 00000<br>Open 9 AM to 9 PM</div><div><a href="https://instagram.com/">Instagram</a><br><a href="#cart">Cancellation policy</a><br>FSSAI Lic. No. [your number]</div></div><small>Photo credits and licences (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:Black_Forest_gateau.jpg">1</a> · <a href="https://commons.wikimedia.org/wiki/File:Red_Velvet_Cake_Waldorf_Astoria.jpg">2</a> · <a href="https://commons.wikimedia.org/wiki/File:Mango_Sponge_Cake_-_Bread_Top_%281159076220%29.jpg">3</a> · <a href="https://commons.wikimedia.org/wiki/File:Amandine_cake.jpg">4</a></small><small> · <a href="https://commons.wikimedia.org/wiki/File:Cupcakes%2C_chocolate_and_strawberry_flavour.jpg">Cupcakes, chocolate and strawberry flavour</a> · <a href="https://commons.wikimedia.org/wiki/File:PrincessCake.jpg">PrincessCake</a> · <a href="https://commons.wikimedia.org/wiki/File:Cake_with_rose.jpg">Cake with rose</a></small><small> · <a href="https://commons.wikimedia.org/wiki/File:Cream_and_fruits_Christmas_cake%2C_Italy.jpg">Fruit and cream</a> · <a href="https://commons.wikimedia.org/wiki/File:Princess_cake_in_Gothenburg_%286495006173%29_%28cropped%29.jpg">Princess cake</a> · <a href="https://commons.wikimedia.org/wiki/File:Red_Velvet_Cake.jpg">Red velvet</a> · <a href="https://commons.wikimedia.org/wiki/File:White_ball_cake.jpg">White ball cake</a></small></footer>
-<div id="toast" role="status"></div>
-<dialog id="pdp"></dialog>
-<script>
-let C,cat="",cart=JSON.parse(localStorage.cart||"[]");
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const pic=(u,f,cut)=>`<div class="pic">${u?`<img loading="lazy" src="${esc(u)}" alt="">`:art(f,cut)}</div>`;
-const opts=(a,l)=>(l?`<option value="">${l}</option>`:"")+a.map(x=>`<option>${esc(x)}</option>`).join("");
-const uniq=k=>[...new Set(C.products.flatMap(p=>p[k]))];
-function grid(){const l=C.products.filter(p=>(!cat||p.category==cat)&&p.name.toLowerCase().includes(q.value.toLowerCase())&&(!fl.value||p.flavor==fl.value)&&(!oc.value||p.occasion==oc.value)&&(!di.value||p.diet.includes(di.value))&&(!max.value||Math.min(...Object.values(p.prices))<=max.value));
-$("#grid").innerHTML=l.map(p=>`<div class="col-6 col-lg-3 text-center">${pic(p.image,p.flavor)}<h5 class="mt-2">${esc(p.name)}</h5><p>From ₹${Math.min(...Object.values(p.prices))}</p><button class="btn btn-k" ${p.in_stock?`onclick="view(${p.id})"`:"disabled"}>${p.in_stock?"Add to cart":"Sold out"}</button></div>`).join("")||"<p>No cakes match. Try clearing a filter.</p>"}
-function view(id){const p=C.products.find(x=>x.id==id),serves={"250g":"1–2","500g":"4–6","1kg":"8–10","2kg":"16–20"};
-pdp.innerHTML=`<form method="dialog"><button class="btn-close float-end" aria-label="Close"></button></form><h3>${esc(p.name)}</h3><div class="row g-2"><div class="col">${pic(p.image,p.flavor)}</div>${p.slice_image?`<div class="col">${pic(p.slice_image,p.flavor)}</div>`:""}</div><form id="add"><select name="weight" class="form-select my-2">${Object.entries(p.prices).map(([w,v])=>`<option value="${esc(w)}">${esc(w)}, ₹${v}${serves[w]?`, serves ${serves[w]}`:""}</option>`).join("")}</select><select name="diet" class="form-select my-2">${p.diet.map(d=>`<option value="${esc(d)}">${d=="Egg"?"🟤 Contains egg":"🟢 "+esc(d)}</option>`).join("")}</select><input name="message" maxlength="30" class="form-control my-2" placeholder="Message on cake (30 characters)">${Object.entries(C.addons).map(([a,v])=>`<label class="me-3"><input type="checkbox" name="addons" value="${a}"> ${a} +₹${v}</label>`).join("")}<p class="small mt-2">Allergens: ${esc(p.allergens)}<br>${esc(p.storage)}</p><button class="btn btn-k">Add to cart</button></form>`;
-$("#add").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);cart.push({product_id:id,weight:f.get("weight"),diet:f.get("diet"),message:f.get("message"),addons:f.getAll("addons"),qty:1});save();pdp.close();location.hash="cart";notify("Added to cart",p.name+" is in your cart.")};pdp.showModal()}
-function fee(t){const f=checkout,c=C.pincodes[f.elements.pincode.value];return f.elements.method.value=="pickup"?"":t>=2000?", free delivery":c?`, delivery ₹${c}, total ₹${t+c}`:", enter pincode for delivery fee"}
-function save(){localStorage.cart=JSON.stringify(cart);let t=0;
-$("#lines").innerHTML=cart.map((i,n)=>{const p=C.products.find(x=>x.id==i.product_id),v=(p?.prices[i.weight]||0)+i.addons.reduce((s,a)=>s+C.addons[a],0);t+=v;return`<div class="d-flex justify-content-between border-bottom py-2"><span>${esc(p?.name||"Unavailable")}, ${esc(i.weight)}, ${esc(i.diet)}</span><span>₹${v} <button class="btn btn-sm btn-link" onclick="cart.splice(${n},1);save()">Remove</button></span></div>`}).join("")+(cart.length?`<b>Subtotal ₹${t}${fee(t)}</b>`:"<p>Your cart is empty. Pick a cake from the menu.</p>")}
-async function send(url,opt){const r=await fetch(url,opt),d=await r.json();if(!r.ok)throw Error(typeof d.detail=="string"?d.detail:"Check the form details and try again.");return d}
-checkout.onsubmit=async e=>{e.preventDefault();if(!cart.length)return notify("Your cart is empty","Add a cake first.",0);const sent=checkout.elements.phone.value;try{const d=await send("/api/orders",{method:"POST",headers:{"Content-Type":"application/json","X-Token":localStorage.token||""},body:JSON.stringify({...Object.fromEntries(new FormData(checkout)),items:cart})});cart=[];save();tf.elements.id.value=d.id;tf.elements.phone.value=sent;location.hash="track";tf.requestSubmit();notify("Order placed",`Order #${d.id} is saved. ₹${d.total} is due. We will contact you for payment.`)}catch(x){notify("Please check",x.message,0)}};
-inq.onsubmit=async e=>{e.preventDefault();try{notify("Request sent",(await send("/api/inquiries",{method:"POST",body:new FormData(inq)})).message);inq.reset()}catch(x){notify("Please check",x.message,0)}};
-function art(f){const k={'Chocolate': 'https://commons.wikimedia.org/wiki/Special:FilePath/Black%20Forest%20gateau.jpg?width=700', 'Red velvet': 'https://commons.wikimedia.org/wiki/Special:FilePath/Red%20Velvet%20Cake%20Waldorf%20Astoria.jpg?width=700', 'Mango': 'https://commons.wikimedia.org/wiki/Special:FilePath/Mango%20Sponge%20Cake%20-%20Bread%20Top%20%281159076220%29.jpg?width=700', 'Walnut': 'https://commons.wikimedia.org/wiki/Special:FilePath/Amandine%20cake.jpg?width=700'};return `<img src="${k[f]||k.Chocolate}" alt="${f||"Cake"} cake">`}
-document.querySelectorAll("[data-art]").forEach(e=>e.outerHTML=art(e.dataset.art));
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{cat=b.dataset.go;if(b.textContent.trim()=="Custom")return location.hash="custom";grid();location.hash="menu"});
-const pages=["about","menu","custom","contact","cart","track","account"],home=document.querySelectorAll("header.hero,.slider,.feature,.cols,main section:not([id])");
-function route(){const h=location.hash.slice(1),on=pages.includes(h)?h:"home";pages.forEach(i=>document.getElementById(i).hidden=i!=on);home.forEach(e=>e.hidden=on!="home");if(on=="account")account_();setTimeout(()=>scrollTo(0,0))}
-const json=(method,body)=>({method,headers:{"Content-Type":"application/json","X-Token":localStorage.token||""},body:body&&JSON.stringify(body)});
-async function account_(){me.hidden=true;login.hidden=!!localStorage.token;if(!localStorage.token)return;try{const d=await send("/api/me",json("GET"));me.hidden=false;for(const e of profile.elements)if(e.name)e.value=d[e.name];
-for(const n of ["name","phone","address","pincode"])if(!checkout.elements[n].value)checkout.elements[n].value=d[n];
-document.getElementById("history").innerHTML=d.orders.map(o=>`<p>Order #${o.id}, ${esc(o.date)}, ₹${o.total}: <b>${esc(o.status)}</b></p>`).join("")||"<p>No orders yet.</p>"}catch(x){localStorage.removeItem("token");login.hidden=false}}
-login.onsubmit=async e=>{e.preventDefault();try{localStorage.token=(await send("/api/auth/"+e.submitter.value,json("POST",Object.fromEntries(new FormData(login))))).token;login.reset();account_()}catch(x){notify("Please check",x.message,0)}};
-profile.onsubmit=async e=>{e.preventDefault();try{await send("/api/me",json("PUT",Object.fromEntries(new FormData(profile))));notify("Profile saved","Your details are up to date.")}catch(x){notify("Please check",x.message,0)}};
-document.getElementById("out").onclick=()=>{localStorage.removeItem("token");profile.reset();checkout.reset();account_()};
-tf.onsubmit=async e=>{e.preventDefault();const box=document.getElementById("status");try{const o=await send("/api/track?"+new URLSearchParams({id:tf.elements.id.value,phone:tf.elements.phone.value.replace(/\D/g,"").slice(-10)}));const steps=["Pending payment","Confirmed","Baking",...(o.method=="delivery"?["Out for Delivery"]:[]),"Delivered"],at=steps.indexOf(o.status);
-box.innerHTML=`<h3>Order #${o.id}: ${esc(o.status)}</h3><p>${esc(o.date)}, ${esc(o.slot)}, ₹${o.total}</p>`+(at<0?"":`<ol>${steps.map((x,n)=>`<li style="opacity:${n>at?.35:1}">${x}${n<=at?" ✓":""}</li>`).join("")}</ol>`)}catch(x){box.textContent=x.message}};
-q.addEventListener("input",()=>{if(location.hash!="#menu")location.hash="menu"});
-function notify(title,msg,ok=1){toast.innerHTML=`<i>${ok?"✓":"!"}</i><div><b>${esc(title)}</b><p>${esc(msg)}</p></div><button aria-label="Close">✕</button>`;toast.className=ok?"show":"show bad";toast.querySelector("button").onclick=()=>toast.className="";clearTimeout(notify.t);notify.t=setTimeout(()=>toast.className="",6000)}
-addEventListener("hashchange",route);route();
-let at=0,timer;const dotBtns=document.querySelectorAll("#dots button"),slideEls=document.querySelectorAll(".slide");
-function show(n){at=n%6;track6.style.transform=`translateX(-${at*100}%)`;dotBtns.forEach((d,i)=>d.classList.toggle("on",i==at));slideEls.forEach((e,i)=>e.inert=i!=at)}
-function play(){clearInterval(timer);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>show(at+1),4000)}
-dotBtns.forEach((d,i)=>d.onclick=()=>{show(i);play()});show(0);play();
-send("/api/config").then(c=>{C=c;fl.innerHTML=opts(uniq("flavor"),"All flavours");oc.innerHTML=opts(uniq("occasion"),"All occasions");di.innerHTML=opts(uniq("diet"),"Any diet");checkout.elements.slot.innerHTML=opts(C.slots);
-cats.innerHTML=["",...uniq("category")].map(x=>`<button class="btn btn-outline-dark rounded-pill" data-c="${esc(x)}">${esc(x||"All")}</button>`).join("");cats.onclick=e=>{if("c" in e.target.dataset){cat=e.target.dataset.c;grid()}};[q,fl,oc,di,max].forEach(x=>x.oninput=grid);grid();save();checkout.elements.method.onchange=checkout.elements.pincode.oninput=save});
-</script></body></html>
+    <header class="blue hero">
+      <div class="d-flex px-4">
+        <p>From our ovens to your table, baked the day you need it.</p>
+        <p>Eggless or classic, delivered in select Mumbai pincodes.</p>
+      </div>
+      <img class="cookie" src="cookie-hd.png" alt="Chocolate sandwich cookie">
+      <h1>Cake the day</h1>
+    </header>
+
+    <div class="slider">
+      <div id="track6">
+        <a class="slide" href="#menu">
+          <span class="tall">Chocolate, baked today</span>
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Black%20Forest%20gateau.jpg?width=900"
+            alt="Chocolate, baked today"
+          >
+        </a>
+        <a class="slide" href="#menu">
+          <span class="tall">Red velvet for big moments</span>
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Red%20Velvet%20Cake%20Waldorf%20Astoria.jpg?width=900"
+            alt="Red velvet for big moments"
+          >
+        </a>
+        <a class="slide" href="#menu">
+          <span class="tall">Mango, soft and fruity</span>
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Mango%20Sponge%20Cake%20-%20Bread%20Top%20%281159076220%29.jpg?width=900"
+            alt="Mango, soft and fruity"
+          >
+        </a>
+        <a class="slide" href="#menu">
+          <span class="tall">Cupcakes to share</span>
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Cupcakes%2C%20chocolate%20and%20strawberry%20flavour.jpg?width=900"
+            alt="Cupcakes to share"
+          >
+        </a>
+        <a class="slide" href="#menu">
+          <span class="tall">Little cakes, happy days</span>
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/PrincessCake.jpg?width=900"
+            alt="Little cakes, happy days"
+          >
+        </a>
+        <a class="slide" href="#custom">
+          <span class="tall">A cake made your way</span>
+          <img
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Cake%20with%20rose.jpg?width=900"
+            alt="A cake made your way"
+          >
+        </a>
+      </div>
+      <div id="dots">
+        <button aria-label="Slide 1"></button>
+        <button aria-label="Slide 2"></button>
+        <button aria-label="Slide 3"></button>
+        <button aria-label="Slide 4"></button>
+        <button aria-label="Slide 5"></button>
+        <button aria-label="Slide 6"></button>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="ring">
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <path id="r" fill="none" d="M150 20a130 130 0 1 1-.1 0" />
+          <text fill="#1f0d02">
+            <textPath href="#r" textLength="810">
+              order now · order now · order now · order now ·
+            </textPath>
+          </text>
+        </svg>
+        <a href="#menu" aria-label="Order now"><i data-art="Red velvet"></i></a>
+      </div>
+    </div>
+
+    <div class="cols">
+      <button type="button" data-go="Signature Cakes">
+        <span class="tall">Signature</span>
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Cream%20and%20fruits%20Christmas%20cake%2C%20Italy.jpg?width=900"
+          alt="Fruit and cream cake"
+        >
+      </button>
+      <button type="button" data-go="Bento Cakes">
+        <span class="tall">Bento</span>
+        <i data-art="Mango"></i>
+      </button>
+      <button type="button" data-go="Brownies &amp; Cupcakes">
+        <span class="tall">Brownies</span>
+        <i data-art="Walnut"></i>
+      </button>
+      <button type="button" data-go="">
+        <span class="tall">Custom</span>
+        <i data-art="Red velvet"></i>
+      </button>
+    </div>
+
+    <main>
+      <section id="menu">
+        <h2>Our menu</h2>
+        <div id="cats"></div>
+        <div class="row">
+          <div></div>
+          <div><select id="fl" class="form-select"></select></div>
+          <div><select id="oc" class="form-select"></select></div>
+          <div><select id="di" class="form-select"></select></div>
+          <div>
+            <select id="max" class="form-select">
+              <option value="">Any price</option>
+              <option value="500">Up to ₹500</option>
+              <option value="1000">Up to ₹1000</option>
+            </select>
+          </div>
+        </div>
+        <div id="grid"></div>
+      </section>
+
+      <section id="cart">
+        <h2>Your cart</h2>
+        <div id="lines"></div>
+        <form id="checkout" class="row">
+          <div>
+            <input name="name" class="form-control" placeholder="Name" required>
+          </div>
+          <div>
+            <input name="phone" class="form-control" placeholder="10-digit mobile" required>
+          </div>
+          <div>
+            <select name="method" class="form-select">
+              <option value="delivery">Delivery</option>
+              <option value="pickup">Store pickup</option>
+            </select>
+          </div>
+          <div>
+            <input name="date" type="date" class="form-control" required>
+          </div>
+          <div>
+            <select name="slot" class="form-select"></select>
+          </div>
+          <div class="wide">
+            <input name="address" class="form-control" placeholder="Delivery address">
+          </div>
+          <div>
+            <input
+              name="pincode"
+              class="form-control"
+              placeholder="Pincode (400050, 400052, 400053)"
+            >
+          </div>
+          <p>
+            Cancel or reschedule free up to 24 hours before your slot. Later changes are not
+            refunded. Delivery is free above ₹2000.
+          </p>
+          <div>
+            <button class="btn btn-k">Place order</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="custom">
+        <h2>Design a custom cake</h2>
+        <p>For birthdays, weddings, anniversaries and baby showers. Allow at least 72 hours.</p>
+        <div id="gallery">
+          <figure>
+            <img
+              loading="lazy"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Cream%20and%20fruits%20Christmas%20cake%2C%20Italy.jpg?width=900"
+              alt="Fruit and cream"
+            >
+            <figcaption>Fruit and cream</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Princess%20cake%20in%20Gothenburg%20%286495006173%29%20%28cropped%29.jpg?width=900"
+              alt="Princess cake"
+            >
+            <figcaption>Princess cake</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Red%20Velvet%20Cake.jpg?width=900"
+              alt="Red velvet"
+            >
+            <figcaption>Red velvet</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/White%20ball%20cake.jpg?width=900"
+              alt="White ball cake"
+            >
+            <figcaption>White ball cake</figcaption>
+          </figure>
+        </div>
+
+        <form id="inq" class="row">
+          <div>
+            <input name="name" class="form-control" placeholder="Name" required>
+          </div>
+          <div>
+            <input name="phone" class="form-control" placeholder="WhatsApp number" required>
+          </div>
+          <div>
+            <input name="event_date" type="date" class="form-control" required>
+          </div>
+          <div>
+            <input name="guests" class="form-control" placeholder="Guests or weight" required>
+          </div>
+          <div>
+            <input name="flavor" class="form-control" placeholder="Flavour" required>
+          </div>
+          <div>
+            <select name="method" class="form-select">
+              <option>Delivery</option>
+              <option>Pickup</option>
+            </select>
+          </div>
+          <div class="wide">
+            <input name="image" type="file" accept="image/png,image/jpeg" class="form-control">
+          </div>
+          <textarea
+            name="theme"
+            class="form-control"
+            placeholder="Describe your theme"
+            required
+          ></textarea>
+          <div>
+            <button class="btn btn-k">Request a quote</button>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <h2>Kind words</h2>
+        <div class="row">
+          <blockquote>“Sample review: soft, fresh and on time.”</blockquote>
+          <blockquote>“Sample review: the eggless truffle was a hit.”</blockquote>
+        </div>
+        <p><a href="https://instagram.com/">See us on Instagram</a></p>
+      </section>
+
+      <section id="about">
+        <h2>About us</h2>
+        <p>
+          Crumb &amp; Candle is a Mumbai bakery making cakes to order, with eggless options.
+          [Add your story here.]
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact us</h2>
+        <p>
+          [store address], Mumbai<br>
+          <a href="tel:+910000000000">+91 00000 00000</a><br>
+          <a href="https://wa.me/910000000000">Chat on WhatsApp</a><br>
+          Open 9 AM to 9 PM
+        </p>
+      </section>
+
+      <section id="track">
+        <h2>Track your order</h2>
+        <form id="tf" class="row">
+          <input name="id" type="number" class="form-control" placeholder="Order number" required>
+          <input
+            name="phone"
+            class="form-control"
+            placeholder="Mobile used on the order"
+            required
+          >
+          <button class="btn btn-k">Track order</button>
+        </form>
+        <div id="status" aria-live="polite"></div>
+      </section>
+
+      <section id="account">
+        <h2>Your account</h2>
+        <form id="login" class="row">
+          <input name="email" type="email" class="form-control" placeholder="Email" required>
+          <input
+            name="password"
+            type="password"
+            minlength="8"
+            class="form-control"
+            placeholder="Password (8 or more characters)"
+            required
+          >
+          <button class="btn btn-k" value="login">Log in</button>
+          <button class="btn" value="register">Create account</button>
+        </form>
+
+        <div id="me" hidden>
+          <form id="profile" class="row">
+            <input name="name" class="form-control" placeholder="Name">
+            <input name="phone" class="form-control" placeholder="Mobile">
+            <input name="address" class="form-control" placeholder="Address">
+            <input
+              name="pincode"
+              class="form-control"
+              placeholder="Pincode (400050, 400052, 400053)"
+            >
+            <button class="btn btn-k">Save profile</button>
+            <button type="button" class="btn" id="out">Log out</button>
+          </form>
+          <h3>Your orders</h3>
+          <div id="history"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="blue">
+      <div class="d-flex">
+        <div>
+          <div class="tall">Crumb &amp; Candle</div>
+          Cakes made with care for your happy days.
+        </div>
+        <div>
+          Contact<br>
+          [store address], Mumbai<br>
+          +91 00000 00000<br>
+          Open 9 AM to 9 PM
+        </div>
+        <div>
+          <a href="https://instagram.com/">Instagram</a><br>
+          <a href="#cart">Cancellation policy</a><br>
+          FSSAI Lic. No. [your number]
+        </div>
+      </div>
+
+      <small>
+        Photo credits and licences (Wikimedia Commons):
+        <a href="https://commons.wikimedia.org/wiki/File:Black_Forest_gateau.jpg">1</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Red_Velvet_Cake_Waldorf_Astoria.jpg">2</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Mango_Sponge_Cake_-_Bread_Top_%281159076220%29.jpg">3</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Amandine_cake.jpg">4</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Cupcakes%2C_chocolate_and_strawberry_flavour.jpg">Cupcakes, chocolate and strawberry flavour</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:PrincessCake.jpg">PrincessCake</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Cake_with_rose.jpg">Cake with rose</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Cream_and_fruits_Christmas_cake%2C_Italy.jpg">Fruit and cream</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Princess_cake_in_Gothenburg_%286495006173%29_%28cropped%29.jpg">Princess cake</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Red_Velvet_Cake.jpg">Red velvet</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:White_ball_cake.jpg">White ball cake</a>
+      </small>
+    </footer>
+
+    <div id="toast" role="status"></div>
+    <dialog id="pdp"></dialog>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
