@@ -65,7 +65,7 @@ CUSTOM_CAKE_NOTICE_DAYS = 3
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 
 UPLOADS_DIR = "uploads"
-STATIC_DIR = "static"
+STATIC_DIR = "frontend/dist"
 
 DEFAULT_PRODUCT_PHOTOS = {
     "Chocolate Truffle": (

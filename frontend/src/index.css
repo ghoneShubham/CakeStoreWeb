@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #6b3f22;
+  --color-cocoa: #3b2314;
+  --color-cream: #efdfc4;
+  --color-paper: #fbf5ea;
+  --color-input-bg: #fffaf1;
+  --color-ink-light: #f8ecd6;
+  --color-btn-ink: #fff8ea;
+  --color-danger: #a93226;
+  --color-velvet: #721322;
+  --font-display: "Big Shoulders Display", Impact, sans-serif;
+  --font-sans: "Outfit", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 10px;
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-cocoa);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.9;
+  }
+
+  h2 {
+    font-size: clamp(3rem, 8vw, 6rem);
+  }
+
+  :focus-visible {
+    outline: 3px solid #e8590c;
+    outline-offset: 2px;
+  }
+}
+
+.font-display-tight {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+.hero-texture {
+  background: var(--color-brand)
+    repeating-radial-gradient(
+      ellipse at 20% 30%,
+      transparent 0 38px,
+      #ffffff12 39px 40px
+    );
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ring-spin {
+  animation: ring-spin 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ring-spin {
+    animation: none;
+  }
+}
