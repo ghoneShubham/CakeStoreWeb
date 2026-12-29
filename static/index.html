@@ -48,7 +48,10 @@
         <p>From our ovens to your table, baked the day you need it.</p>
         <p>Eggless or classic, delivered in select Mumbai pincodes.</p>
       </div>
-      <img class="cookie" src="cookie-hd.png" alt="Chocolate sandwich cookie">
+      <div id="cookie-stage" class="cookie-stage">
+        <canvas id="cookie-canvas" role="img" aria-label="Interactive 3D chocolate sandwich cookie"></canvas>
+        <img class="cookie" src="cookie-hd.png" alt="Chocolate sandwich cookie">
+      </div>
       <h1>Cake the day</h1>
     </header>
 
@@ -395,6 +398,8 @@
     <div id="toast" role="status"></div>
     <dialog id="pdp"></dialog>
 
+    <script src="js/vendor/three.min.js"></script>
+    <script src="js/cookie3d.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>
