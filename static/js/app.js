@@ -56,6 +56,9 @@
     sliderTrack: $("#track6"),
     dotButtons: document.querySelectorAll("#dots button"),
     slides: document.querySelectorAll(".slide"),
+    imgPopup: $("#img-popup"),
+    imgPopupPhoto: $("#img-popup-photo"),
+    imgPopupLabel: $("#img-popup-label"),
     homeSections: document.querySelectorAll(
       "header.hero, .slider, .feature, .cols, main section:not([id])"
     ),
@@ -531,6 +534,73 @@
     addEventListener("hashchange", updateRoute);
   }
 
+  // Smooth Hover Image Popup for Category Columns (.cols)
+  function initCategoryImagePopup() {
+    if (!dom.imgPopup || !dom.imgPopupPhoto || !dom.imgPopupLabel) return;
+
+    const nav = document.querySelector("nav");
+    const hidePopup = () => {
+      dom.imgPopup.classList.remove("is-open", "is-gliding");
+      dom.imgPopup.setAttribute("aria-hidden", "true");
+    };
+
+    const showPopupFor = (button) => {
+      const img = button.querySelector("img");
+      if (!img) return;
+
+      const labelText =
+        button.dataset.go ||
+        (button.querySelector("span")?.textContent.trim() === "Custom"
+          ? "Custom Cakes"
+          : button.textContent.trim());
+
+      dom.imgPopupPhoto.src = img.currentSrc || img.src;
+      dom.imgPopupPhoto.alt = img.alt || labelText;
+      dom.imgPopupLabel.textContent = labelText;
+
+      const rect = button.getBoundingClientRect();
+      const popupW = Math.min(320, window.innerWidth * 0.82);
+      const popupH = popupW * 0.75 + 62;
+      const halfW = popupW / 2;
+      const halfH = popupH / 2;
+      const margin = 16;
+      const navBottom = nav ? nav.getBoundingClientRect().bottom : 0;
+
+      const rawX = rect.left + rect.width / 2;
+      const rawY = rect.top + rect.height / 2;
+      const clampedX = Math.min(Math.max(rawX, halfW + margin), window.innerWidth - halfW - margin);
+      const clampedY = Math.min(
+        Math.max(rawY, navBottom + halfH + margin),
+        window.innerHeight - halfH - margin
+      );
+
+      const wasOpen = dom.imgPopup.classList.contains("is-open");
+      dom.imgPopup.classList.toggle("is-gliding", wasOpen);
+      dom.imgPopup.style.left = `${clampedX.toFixed(1)}px`;
+      dom.imgPopup.style.top = `${clampedY.toFixed(1)}px`;
+      if (!wasOpen) {
+        // Force a frame before adding .is-open so the pop-in animates from the button position
+        void dom.imgPopup.offsetWidth;
+      }
+      dom.imgPopup.classList.add("is-open");
+      dom.imgPopup.setAttribute("aria-hidden", "false");
+    };
+
+    document.querySelectorAll(".cols button").forEach((button) => {
+      button.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "touch") return;
+        showPopupFor(button);
+      });
+      button.addEventListener("pointerleave", hidePopup);
+      button.addEventListener("focus", () => showPopupFor(button));
+      button.addEventListener("blur", hidePopup);
+    });
+
+    addEventListener("scroll", hidePopup, { passive: true });
+    addEventListener("hashchange", hidePopup);
+    addEventListener("resize", hidePopup);
+  }
+
   // Initialization
   async function init() {
     document.querySelectorAll("[data-art]").forEach((el) => {
@@ -538,6 +608,7 @@
     });
 
     bindEvents();
+    initCategoryImagePopup();
     updateRoute();
     showSlide(0);
     startSlider();

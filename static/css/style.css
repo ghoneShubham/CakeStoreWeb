@@ -208,7 +208,7 @@ nav a {
 header.hero {
   display: block;
   position: relative;
-  z-index: 2;
+  z-index: 5;
   text-align: center;
   overflow-x: clip;
   overflow-y: visible;
@@ -371,9 +371,12 @@ header.hero {
 .cols {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  position: relative;
 }
 
 .cols button {
+  position: relative;
+  z-index: 0;
   border: 0;
   border-inline: 1px solid var(--cream);
   background: var(--paper);
@@ -385,12 +388,23 @@ header.hero {
   gap: 1rem;
   padding: 2rem 0.5rem;
   cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cols button:nth-child(even),
 .cols button:hover,
 .cols button:focus-visible {
   background: var(--cream);
+}
+
+.cols button:hover,
+.cols button:focus-visible {
+  z-index: 4;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px #3b231424;
 }
 
 .cols span {
@@ -404,6 +418,30 @@ header.hero {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.cols button:hover img,
+.cols button:focus-visible img {
+  transform: translateY(-6px) scale(1.08);
+  box-shadow: 0 14px 26px #3b231438;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cols button,
+  .cols img {
+    transition: none;
+  }
+
+  .cols button:hover,
+  .cols button:focus-visible,
+  .cols button:hover img,
+  .cols button:focus-visible img {
+    transform: none;
+  }
 }
 
 /* Main sections */
@@ -467,18 +505,57 @@ main section {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin: 1.5rem 0;
 }
 
 #gallery figure {
+  position: relative;
+  z-index: 0;
   margin: 0;
+  padding: 6px;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1),
+    background-color 0.28s ease,
+    box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+#gallery figure:hover {
+  z-index: 5;
+  transform: translateY(-4px) scale(1.16);
+  background: var(--input-bg);
+  box-shadow: 0 22px 44px #3b231444;
 }
 
 #gallery img {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 16px;
+  border-radius: 14px;
+  display: block;
+}
+
+#gallery figcaption {
+  margin-top: 0.45rem;
+  text-align: center;
+  transition: color 0.25s ease;
+}
+
+#gallery figure:hover figcaption {
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gallery figure {
+    transition: none;
+  }
+
+  #gallery figure:hover {
+    transform: none;
+  }
 }
 
 #track form,
@@ -600,6 +677,98 @@ dialog::backdrop {
 
 dialog .pic {
   max-width: 180px;
+}
+
+/* Smooth hover image popup (Signature, Bento, Brownies, Custom) */
+.img-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: min(320px, 82vw);
+  padding: 10px;
+  border-radius: 22px;
+  background: var(--input-bg);
+  border: 2px solid var(--cream);
+  box-shadow: 0 28px 60px #2b150866;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -44%) scale(0.72);
+  transform-origin: center center;
+  transition:
+    opacity 0.26s ease,
+    transform 0.44s cubic-bezier(0.34, 1.42, 0.64, 1);
+  will-change: transform, opacity, left, top;
+  text-align: center;
+}
+
+.img-popup.is-open {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.img-popup.is-gliding {
+  transition:
+    opacity 0.26s ease,
+    transform 0.44s cubic-bezier(0.34, 1.42, 0.64, 1),
+    left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.img-popup img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  transform: scale(1.06);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.img-popup.is-open img {
+  transform: scale(1);
+}
+
+.img-popup span {
+  display: block;
+  margin-top: 0.65rem;
+  font-family: "Big Shoulders Display", Impact, sans-serif;
+  font-size: 1.9rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--cocoa);
+  line-height: 1;
+}
+
+/* Scroll-linked chocolate drip from 3D cookie into "order now" section */
+.choco-drip-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.choco-drip-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 8px 14px #1f0a0266);
+}
+
+.choco-drip-layer[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img-popup {
+    transition: opacity 0.15s ease;
+    transform: translate(-50%, -50%) scale(1);
+  }
 }
 
 /* Toast notifications */
