@@ -42,7 +42,7 @@ def rows(c, t):
 
 def admin(x_admin_key: str = Header("")):
     if not ADMIN_KEY or not secrets.compare_digest(x_admin_key.encode(), ADMIN_KEY.encode()):
-        raise HTTPException(401, "Wrong admin key")
+        raise HTTPException(401, "Wrong admin key" if ADMIN_KEY else "ADMIN_KEY is not set on the server. Set it and restart.")
 
 @app.get("/api/config")
 def config():
@@ -95,7 +95,7 @@ def order(o: Order, x_token: str = Header("")):
             if o.pincode not in PINCODES or len(o.address) < 10:
                 raise HTTPException(400, "Enter a full address in a pincode we deliver to.")
             fee = 0 if total >= 2000 else PINCODES[o.pincode]
-        data = {**o.model_dump(mode="json"), "items": lines, "fee": fee, "total": total + fee, "status": "Pending payment", "user_id": (find_user(c, x_token) or {}).get("id")}
+        data = {**o.model_dump(mode="json"), "items": lines, "fee": fee, "total": total + fee, "status": "Pending payment", "created": datetime.now(IST).isoformat(), "user_id": (find_user(c, x_token) or {}).get("id")}
         oid = c.execute("INSERT INTO orders(data) VALUES(%s) RETURNING id", (json.dumps(data),)).fetchone()[0]
         c.execute("COMMIT")
     return {"id": oid, "total": total + fee}
@@ -174,6 +174,7 @@ def find_user(c, token):
 class Login(BaseModel):
     email: str = Field(pattern=r"^\S+@\S+\.\S+$", max_length=100)
     password: str = Field(min_length=8, max_length=100)
+    name: str = Field("", max_length=60)
 
 class Profile(BaseModel):
     name: str = Field("", max_length=60)
@@ -191,7 +192,7 @@ def auth(mode: str, x: Login):
             if u:
                 raise HTTPException(400, "That email is already registered. Log in instead.")
             salt = secrets.token_hex(16)
-            u = {"email": email, "salt": salt, "hash": pw(x.password, salt)}
+            u = {"email": email, "name": x.name.strip(), "salt": salt, "hash": pw(x.password, salt)}
             u["id"] = c.execute("INSERT INTO users(data) VALUES('{}') RETURNING id").fetchone()[0]
         elif not u or not secrets.compare_digest(u["hash"], pw(x.password, u["salt"])):
             raise HTTPException(401, "Wrong email or password.")
@@ -219,13 +220,39 @@ def save_me(p: Profile, x_token: str = Header("")):
         c.execute("UPDATE users SET data=%s WHERE id=%s", (json.dumps({**u, **p.model_dump()}), uid))
     return {}
 
+def cancellable(o):
+    return bool(o.get("created")) and o["status"] in ("Pending payment", "Confirmed") and datetime.now(IST) - datetime.fromisoformat(o["created"]) <= timedelta(hours=24)
+
+class Cancel(BaseModel):
+    id: int
+    phone: str
+
+@app.post("/api/cancel")
+def cancel(x: Cancel):
+    with db() as c:
+        c.execute("BEGIN")
+        r = c.execute("SELECT data FROM orders WHERE id=%s FOR UPDATE", (x.id,)).fetchone()
+        o = json.loads(r[0]) if r else None
+        if not o or o["phone"] != x.phone:
+            raise HTTPException(404, "No order matches that number and phone.")
+        if not cancellable(o):
+            raise HTTPException(400, "This order can no longer be cancelled. Please contact us.")
+        c.execute("UPDATE orders SET data=%s WHERE id=%s", (json.dumps({**o, "status": "Cancelled"}), x.id))
+        c.execute("COMMIT")
+    return {}
+
+@app.delete("/api/admin/blackouts/{rid}", dependencies=[Depends(admin)])
+def unblock(rid: int):
+    with db() as c:
+        c.execute("DELETE FROM blackouts WHERE id=%s", (rid,))
+
 @app.get("/api/track")
 def track(id: int, phone: str):
     with db() as c:
         o = next((o for o in rows(c, "orders") if o["id"] == id and o["phone"] == phone), None)
     if not o:
         raise HTTPException(404, "No order matches that number and phone.")
-    return {k: o[k] for k in ("id", "status", "date", "slot", "total", "method")}
+    return {**{k: o[k] for k in ("id", "status", "date", "slot", "total", "method")}, "cancellable": cancellable(o)}
 
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 app.mount("/", StaticFiles(directory="static", html=True), name="static")
