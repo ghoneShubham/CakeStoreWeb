@@ -134,7 +134,8 @@ def dashboard(day: str = ""):
 
 @app.put("/api/admin/{table}/{rid}", dependencies=[Depends(admin)])
 def update(table: str, rid: int, patch: dict):
-    if table not in ("orders", "products") or (table == "orders" and (set(patch) != {"status"} or patch["status"] not in STATUSES)):
+    allowed = {"orders": STATUSES, "inquiries": ["New", "Done", "Cancelled"]}
+    if table not in ("products", *allowed) or (table in allowed and (set(patch) != {"status"} or patch["status"] not in allowed[table])):
         raise HTTPException(400, "Invalid change")
     with db() as c:
         r = c.execute(f"SELECT data FROM {table} WHERE id=%s", (rid,)).fetchone()
@@ -163,6 +164,15 @@ with db() as c:  # replace the old tea tray photo in existing databases
 
 with db() as c:  # replace the dark fondant photo in existing databases
     c.execute("UPDATE products SET data=REPLACE(data, %s, %s)", ("Chocolate%20Fondant.jpg", "Black%20Forest%20gateau.jpg"))
+
+with db() as c:  # adds these cakes once, to new and existing databases
+    names = {p["name"] for p in rows(c, "products")}
+    for n, fl, oc, half, full, img in [('Princess Cake', 'Vanilla', 'Birthday', 750, 1400, 'https://commons.wikimedia.org/wiki/Special:FilePath/Princess%20cake%20in%20Gothenburg%20%286495006173%29%20%28cropped%29.jpg?width=700'), ('Fruit and Cream Cake', 'Fruit', 'Birthday', 700, 1300, 'https://commons.wikimedia.org/wiki/Special:FilePath/Cream%20and%20fruits%20Christmas%20cake%2C%20Italy.jpg?width=700'), ('White Ball Cake', 'Vanilla', 'Anniversary', 800, 1500, 'https://commons.wikimedia.org/wiki/Special:FilePath/White%20ball%20cake.jpg?width=700'), ('Rose Cake', 'Vanilla', 'Gifting', 850, 1600, 'https://commons.wikimedia.org/wiki/Special:FilePath/Cake%20with%20rose.jpg?width=700')]:
+        if n not in names:
+            p = dict(name=n, category="Signature Cakes", flavor=fl, occasion=oc, prices={"500g": half, "1kg": full},
+                     diet=["Eggless", "Egg"], lead_hours=4, in_stock=True, image=img, slice_image="",
+                     allergens="Dairy, gluten, soy, nuts", storage="Refrigerate; eat within 2 days.")
+            c.execute("INSERT INTO products(data) VALUES(%s)", (json.dumps(p),))
 
 def pw(password, salt):
     return hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), 200_000).hex()
