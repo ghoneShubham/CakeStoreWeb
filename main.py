@@ -174,6 +174,16 @@ with db() as c:  # adds these cakes once, to new and existing databases
                      allergens="Dairy, gluten, soy, nuts", storage="Refrigerate; eat within 2 days.")
             c.execute("INSERT INTO products(data) VALUES(%s)", (json.dumps(p),))
 
+with db() as c:  # tiered cakes, added once
+    names = {p["name"] for p in rows(c, "products")}
+    for n, fl, layers, small, big, f in [('Pink Blossom 2 Layer', 'Vanilla', 2, 1600, 2900, 'https://commons.wikimedia.org/wiki/Special:FilePath/Pink%20tiered%20cake%2C%202009.jpg?width=700'), ('Raspberry 2 Layer', 'Fruit', 2, 1800, 3200, 'https://commons.wikimedia.org/wiki/Special:FilePath/Wedding%20Cake%20Framboises%20-%20Cake%20Design.jpg?width=700'), ('Rose Garden 3 Layer', 'Vanilla', 3, 3200, 4600, 'https://commons.wikimedia.org/wiki/Special:FilePath/Wedding%20Cake%20-%20With%20Roses.jpg?width=700'), ('Summer Bloom 3 Layer', 'Fruit', 3, 3400, 4900, 'https://commons.wikimedia.org/wiki/Special:FilePath/Summer%20wedding%20cake%20with%20flower.jpg?width=700'), ('Grand Pillar 4 Layer', 'Vanilla', 4, 6200, 8500, 'https://commons.wikimedia.org/wiki/Special:FilePath/Wedding%20cake%20with%20pillar%20supports%2C%202009.jpg?width=700')]:
+        if n not in names:
+            p = dict(name=n, category="Layer Cakes", flavor=fl, occasion="Wedding", layers=layers,
+                     prices={f"{layers}kg": small, f"{layers + 1}kg": big}, diet=["Eggless", "Egg"], lead_hours=72,
+                     in_stock=True, image=f, slice_image="", allergens="Dairy, gluten, soy, nuts",
+                     storage="Refrigerate; eat within 2 days.")
+            c.execute("INSERT INTO products(data) VALUES(%s)", (json.dumps(p),))
+
 def pw(password, salt):
     return hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), 200_000).hex()
 
