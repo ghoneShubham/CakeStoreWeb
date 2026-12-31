@@ -9,6 +9,8 @@ from pydantic import BaseModel, Field
 
 IST = ZoneInfo("Asia/Kolkata")
 ADMIN_KEY = os.getenv("ADMIN_KEY")
+UPLOADS = "/tmp/uploads" if os.getenv("VERCEL") else "uploads"
+os.makedirs(UPLOADS, exist_ok=True)
 PINCODES = {"400050": 80, "400052": 80, "400053": 120}  # pincode: delivery fee
 ADDONS = {"Candles": 30, "Sparklers": 60, "Cake topper": 120, "Greeting card": 50}
 SLOTS = ["10 AM - 1 PM", "1 PM - 4 PM", "4 PM - 8 PM"]
@@ -113,7 +115,7 @@ async def inquiry(name: str = Form(max_length=60), phone: str = Form(pattern=r"^
         if not ext or len(raw) > 5 * 1024 * 1024:
             raise HTTPException(400, "Upload a JPG or PNG up to 5 MB.")
         file = f"{uuid.uuid4().hex}.{ext}"
-        with open(f"uploads/{file}", "wb") as f:
+        with open(f"{UPLOADS}/{file}", "wb") as f:
             f.write(raw)
     data = dict(name=name, phone=phone, event_date=str(event_date), guests=guests, flavor=flavor, method=method, theme=theme, image=file)
     with db() as c:
@@ -274,5 +276,5 @@ def track(id: int, phone: str):
         raise HTTPException(404, "No order matches that number and phone.")
     return {**{k: o[k] for k in ("id", "status", "date", "slot", "total", "method")}, "cancellable": cancellable(o)}
 
-app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
+app.mount("/uploads", StaticFiles(directory=UPLOADS), name="uploads")
 app.mount("/", StaticFiles(directory="static", html=True), name="static")
