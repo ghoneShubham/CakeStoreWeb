@@ -286,4 +286,29 @@ if(box)box.hidden=phone.matches&&!box.querySelector("input,select,button")}
 phone.addEventListener("change",place);place();
 })();
 </script>
+<style>
+@media (max-width:800px){
+  .hide-on-phone{display:none!important}
+}
+</style>
+<script>
+(() => {
+  const menu = document.getElementById("menu");
+  if (!menu) return;
+
+  function hideFilters() {
+    menu.querySelectorAll("summary, button, h3, h4, span, b").forEach(el => {
+      if (!/^filters?$/i.test(el.textContent.trim())) return;
+      const box = el.closest("details, aside") || el.parentElement;
+      // never hide the cakes or the three dropdowns
+      if (box !== menu && !box.querySelector("#grid, #fl, #oc, #di")) {
+        box.classList.add("hide-on-phone");
+      }
+    });
+  }
+
+  hideFilters();
+  new MutationObserver(hideFilters).observe(menu, {childList: true, subtree: true});
+})();
+</script>
 </body></html>
