@@ -268,4 +268,22 @@ catlist.onclick=e=>{const b=e.target.closest("button");if(!b)return;e.stopPropag
 document.addEventListener("click",e=>{if(!catdd.contains(e.target))catdd.open=false});
 send("/api/config").then(c=>{C=c;fl.innerHTML=opts(uniq("flavor"),"All flavours");oc.innerHTML=opts(uniq("occasion"),"All occasions");di.innerHTML=opts(uniq("diet"),"Any diet");checkout.elements.slot.innerHTML=opts(C.slots);
 cats.innerHTML=["",...uniq("category")].map(x=>`<button class="btn btn-outline-dark rounded-pill" data-c="${esc(x)}">${esc(x||"All")}</button>`).join("");cats.onclick=e=>{if("c" in e.target.dataset){cat=e.target.dataset.c;grid()}};[q,fl,oc,di,max].forEach(x=>x.oninput=grid);initPanel();grid();save();checkout.elements.method.onchange=checkout.elements.pincode.oninput=save});
-</script></body></html>
+</script><style>
+@media (max-width:800px){
+#mfilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 1rem}
+#mfilters select{width:100%!important;min-width:0;margin:0;font-size:13px!important;padding:.3rem}
+}
+</style>
+<script>
+(() => {
+const selects=["fl","oc","di"].map(id=>document.getElementById(id)),heading=document.querySelector("#menu h2");
+if(selects.some(s=>!s)||!heading)return;
+const box=selects[0].closest("details"),row=document.createElement("div");row.id="mfilters";
+const spots=selects.map(s=>{const m=document.createComment(s.id);s.before(m);return m});
+const phone=matchMedia("(max-width:800px)");
+function place(){if(phone.matches){row.append(...selects);heading.before(row)}else{selects.forEach((s,i)=>spots[i].after(s));row.remove()}
+if(box)box.hidden=phone.matches&&!box.querySelector("input,select,button")}
+phone.addEventListener("change",place);place();
+})();
+</script>
+</body></html>
